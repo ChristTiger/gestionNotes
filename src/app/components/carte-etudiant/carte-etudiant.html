@@ -1,0 +1,50 @@
+<div [ngClass]="getClassesCarte()" class="carte rounded-lg p-4 border-2">
+
+  <div class="flex justify-between items-start mb-2">
+    <!-- Nom complet via Interpolation -->
+    <div>
+      <h3 class="font-bold text-gray-800 text-base">
+        {{ etudiant.prenom }} {{ etudiant.nom }}
+      </h3>
+      <p class="text-gray-500 text-sm">Classe : {{ etudiant.classe }}</p>
+    </div>
+
+    <!-- Badge de statut avec NgIf -->
+    <span *ngIf="moyenne < 10"
+      class="text-xs font-semibold px-2 py-1 rounded bg-red-200 text-red-700">
+      Échec
+    </span>
+    <span *ngIf="moyenne >= 10 && moyenne < 14"
+      class="text-xs font-semibold px-2 py-1 rounded bg-orange-200 text-orange-700">
+      Passable
+    </span>
+    <span *ngIf="moyenne >= 14"
+      class="text-xs font-semibold px-2 py-1 rounded bg-green-200 text-green-700">
+      Réussite
+    </span>
+  </div>
+
+  <!-- Notes avec NgFor -->
+  <p class="text-sm text-gray-600 mb-1">Notes :</p>
+  <div class="flex flex-wrap gap-1 mb-3">
+    <span *ngFor="let note of etudiant.notes"
+      class="bg-white border border-gray-300 text-gray-700 text-xs px-2 py-1 rounded">
+      {{ note }}/20
+    </span>
+  </div>
+
+  <!-- Moyenne via Interpolation + pipe number -->
+  <div class="flex justify-between items-center">
+    <p class="text-sm font-semibold text-gray-700">
+      Moyenne : {{ moyenne | number:'1.2-2' }}/20
+    </p>
+
+    <!-- Bouton Supprimer avec Event Binding -->
+    <button
+      (click)="onSupprimer()"
+      class="bg-red-500 hover:bg-red-600 text-white text-xs font-semibold px-3 py-1 rounded transition-colors duration-150">
+      Supprimer
+    </button>
+  </div>
+
+</div>

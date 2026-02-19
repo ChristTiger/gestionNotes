@@ -1,0 +1,65 @@
+<div class="py-8">
+
+  <!-- Titre -->
+  <h2 class="text-2xl font-bold text-indigo-700 text-center mb-8">
+    Statistiques Générales
+  </h2>
+
+  <!-- Statistiques -->
+  <div class="flex justify-center">
+    <div class="grid grid-cols-2 gap-4 w-full max-w-lg">
+
+      <!-- Carte 1 : Total étudiants -->
+      <div class="border border-blue-200 rounded-sm p-6 text-center bg-white shadow-sm">
+        <p class="text-xs font-semibold text-[#333] uppercase tracking-widest mb-2">
+          Total Étudiants
+        </p>
+        <p class="text-5xl font-bold text-indigo-700">
+          {{ etudiantsSignal().length }}
+        </p>
+      </div>
+
+      <!-- Carte 2 : Moyenne générale -->
+      <div class="border border-blue-200 rounded-sm p-6 text-center bg-white shadow-sm">
+        <p class="text-xs font-semibold text-[#333] uppercase tracking-widest mb-2">
+          Moyenne Générale
+        </p>
+        <p class="text-5xl font-bold text-indigo-700">
+          {{ moyenneGenerale() | number:'1.2-2' }}
+        </p>
+      </div>
+
+      <!-- Carte 3 : Réussites -->
+      <div
+        [ngClass]="{
+          'bg-green-50 border-green-300': true
+        }"
+        class="border rounded-sm p-6 text-center shadow-sm">
+        <p class="text-xs font-semibold text-green-600 uppercase tracking-widest mb-2">
+          Réussites
+        </p>
+        <p class="text-5xl font-bold text-green-600">
+          {{ nombreReussites() }}
+        </p>
+        <p class="text-xs text-green-500 mt-2">moyenne ≥ 10</p>
+      </div>
+
+      <!-- Carte 4 : Échecs -->
+      <div
+        [ngClass]="{
+          'bg-red-50 border-red-300': true
+        }"
+        class="border rounded-sm p-6 text-center shadow-sm">
+        <p class="text-xs font-semibold text-red-500 uppercase tracking-widest mb-2">
+          Échecs
+        </p>
+        <p class="text-5xl font-bold text-red-500">
+          {{ nombreEchecs() }}
+        </p>
+        <p class="text-xs text-red-400 mt-2">moyenne &lt; 10</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>

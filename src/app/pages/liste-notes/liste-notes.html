@@ -1,0 +1,40 @@
+<div class="py-6">
+
+  <!-- Titre -->
+  <h2 class="text-2xl font-bold text-indigo-700 text-center mb-4">
+    Liste des Étudiants
+  </h2>
+
+  <!-- Partie 1 : Filtre avec Two-Way Binding [(ngModel)] -->
+  <div class="flex justify-center mb-6">
+    <label class="text-gray-700 font-medium mr-2 self-center">
+      Filtrer par classe :
+    </label>
+    <select [(ngModel)]="filtreClasse" class="border border-gray-300 rounded px-3 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-blue-400">
+      <option value="tous">Tous</option>
+      <option value="6ème">6ème</option>
+      <option value="5ème">5ème</option>
+      <option value="4ème">4ème</option>
+      <option value="3ème">3ème</option>
+    </select>
+  </div>
+
+  <!-- Partie 2 : Liste des étudiants avec @for (nouvelle syntaxe Angular 17+) -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    @for (etudiant of getEtudiantsFiltres(); track etudiant.id) {
+      <app-carte-etudiant
+        [etudiant]="etudiant"
+        [moyenne]="calculerMoyenne(etudiant.notes)"
+        (suppression)="supprimerEtudiant($event)">
+      </app-carte-etudiant>
+    }
+  </div>
+
+  <!-- Partie 3 : Message si vide avec @if (nouvelle syntaxe Angular 17+) -->
+  @if (getEtudiantsFiltres().length === 0) {
+    <div class="text-center py-12 text-gray-500">
+      <p class="text-lg">Aucun étudiant trouvé</p>
+    </div>
+  }
+
+</div>

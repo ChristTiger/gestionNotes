@@ -1,0 +1,17 @@
+/* Carte Échec : fond rouge clair, bordure rouge */
+.carte-echec {
+  background-color: #fee2e2;
+  border-color: #ef4444;
+}
+
+/* Carte Passable : fond orange clair, bordure orange */
+.carte-passable {
+  background-color: #ffedd5;
+  border-color: #f97316;
+}
+
+/* Carte Réussite : fond vert clair, bordure verte */
+.carte-reussite {
+  background-color: #dcfce7;
+  border-color: #22c55e;
+}
